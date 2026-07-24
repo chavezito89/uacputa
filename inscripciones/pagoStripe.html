@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Pago en línea — UACJ</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #eceff1;
+      font-family: Arial, "Franklin Gothic Medium", "Arial Narrow", sans-serif;
+      color: #333;
+    }
+    .gen-wrap {
+      min-height: 100%;
+      padding: 28px 20px 36px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .gen-card {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border: 1px solid #d0d4d9;
+      padding: 22px 28px 26px;
+    }
+    .gen-head {
+      display: table;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .gen-head-logo,
+    .gen-head-amount {
+      display: table-cell;
+      vertical-align: middle;
+    }
+    .gen-head-logo { width: 55%; }
+    .gen-head-amount {
+      width: 45%;
+      text-align: right;
+      font-size: 26px;
+      font-weight: 400;
+      color: #0078d4;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .gen-logo {
+      max-width: 200px;
+      max-height: 52px;
+      height: auto;
+      display: block;
+    }
+    .gen-ref {
+      display: inline-block;
+      background: #e8e8e8;
+      color: #555;
+      font-size: 13px;
+      padding: 4px 10px;
+      margin: 4px 0 18px;
+      letter-spacing: 0.02em;
+    }
+    .gen-info {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 6px;
+    }
+    .gen-info .lbl {
+      display: inline-block;
+      min-width: 72px;
+      color: #666;
+    }
+    .gen-field {
+      margin-bottom: 18px;
+    }
+    .gen-field label {
+      display: block;
+      font-size: 13px;
+      color: #9e9e9e;
+      margin-bottom: 4px;
+      font-weight: normal;
+    }
+    .gen-field input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #bdbdbd;
+      padding: 8px 0 10px;
+      font-size: 15px;
+      outline: none;
+      background: transparent;
+      border-radius: 0;
+    }
+    .gen-field input:focus {
+      border-bottom-color: #0078d4;
+    }
+    .gen-field select {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #bdbdbd;
+      padding: 8px 0 10px;
+      font-size: 15px;
+      outline: none;
+      background: transparent url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right center;
+      border-radius: 0;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      color: #333;
+      cursor: pointer;
+    }
+    .gen-field select:focus {
+      border-bottom-color: #0078d4;
+    }
+    #payment-element {
+      margin: 8px 0 20px;
+      min-height: 100px;
+    }
+    #pago-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 3px;
+      background: #0078d4;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+    #pago-submit:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    .pay-lock {
+      margin-right: 6px;
+      font-size: 14px;
+    }
+    .gen-foot {
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      margin-top: 18px;
+      line-height: 1.45;
+      padding: 0 8px;
+    }
+    #pago-error {
+      display: none;
+      background: #fdeaea;
+      color: #a94442;
+      border: 1px solid #f5c6cb;
+      padding: 8px 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    #pago-loading {
+      font-size: 13px;
+      color: #888;
+      padding: 12px 0 16px;
+    }
+  </style>
+  <script src="https://js.stripe.com/basil/stripe.js"></script>
+</head>
+<body>
+  <div class="gen-wrap">
+    <div class="gen-card">
+      <div class="gen-head">
+        <div class="gen-head-logo">
+          <img class="gen-logo" src="Images/logo1.png" alt="UACJ" />
+        </div>
+        <div class="gen-head-amount" id="pago-total">$ 2,031.00 MXN</div>
+      </div>
+
+      <div class="gen-ref" id="pago-referencia">CE2380093355465334A60</div>
+
+      <div class="gen-info">
+        <span class="lbl">Matrícula</span>
+        <span id="pago-matricula">238009</span>
+      </div>
+      <div class="gen-info" style="margin-bottom: 20px;">
+        <span class="lbl">Alumno</span>
+        <span id="pago-alumno"></span>
+      </div>
+
+      <div id="pago-loading">Cargando formulario de pago…</div>
+      <div id="pago-error"></div>
+
+      <div id="payment-element"></div>
+
+      <div class="gen-field" id="pago-country-field" style="display:none;">
+        <label for="pago-country">Country</label>
+        <select id="pago-country">
+          <option value="AR">Argentina</option>
+          <option value="BZ">Belize</option>
+          <option value="BO">Bolivia</option>
+          <option value="BR">Brazil</option>
+          <option value="CA">Canada</option>
+          <option value="CL">Chile</option>
+          <option value="CO">Colombia</option>
+          <option value="CR">Costa Rica</option>
+          <option value="CU">Cuba</option>
+          <option value="DO">Dominican Republic</option>
+          <option value="EC">Ecuador</option>
+          <option value="SV">El Salvador</option>
+          <option value="FR">France</option>
+          <option value="DE">Germany</option>
+          <option value="GT">Guatemala</option>
+          <option value="HN">Honduras</option>
+          <option value="IT">Italy</option>
+          <option value="JP">Japan</option>
+          <option value="MX" selected>Mexico</option>
+          <option value="NI">Nicaragua</option>
+          <option value="PA">Panama</option>
+          <option value="PY">Paraguay</option>
+          <option value="PE">Peru</option>
+          <option value="PT">Portugal</option>
+          <option value="ES">Spain</option>
+          <option value="GB">United Kingdom</option>
+          <option value="US">United States</option>
+          <option value="UY">Uruguay</option>
+          <option value="VE">Venezuela</option>
+        </select>
+      </div>
+
+      <div class="gen-field">
+        <label for="pago-email">Email</label>
+        <input type="email" id="pago-email" autocomplete="email" />
+      </div>
+      <div class="gen-field">
+        <label for="pago-name">Name</label>
+        <input type="text" id="pago-name" autocomplete="name" />
+      </div>
+      <button type="button" id="pago-submit" disabled>
+        <span class="pay-lock" aria-hidden="true">&#128274;</span> PAY
+      </button>
+
+      <p class="gen-foot">
+        Your payment will be processed thru 3D-Secure. Please keep window open until finished.
+      </p>
+    </div>
+  </div>
+  <script src="Scripts/stripe-pago.js"></script>
+</body>
+</html>

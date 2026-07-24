@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripciones - UACJ</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #ffffff;
+      border: 1px solid #cccccc;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .header {
+      background-color: #003366;
+      padding: 10px 15px;
+      text-align: center;
+    }
+
+    .header img { max-height: 80px; }
+
+    .section-title {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-top: 2px solid #0055aa;
+    }
+
+    .periodos-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .periodos-table thead tr {
+      background-color: #003366;
+      color: #ffffff;
+    }
+
+    .periodos-table th {
+      padding: 7px 10px;
+      text-align: center;
+      font-size: 13px;
+      border: 1px solid #0055aa;
+    }
+
+    .periodos-table tbody tr:nth-child(odd)  { background-color: #e8f0ff; }
+    .periodos-table tbody tr:nth-child(even) { background-color: #ffffff; }
+
+    .periodos-table td {
+      padding: 6px 10px;
+      text-align: center;
+      border: 1px solid #cccccc;
+      font-size: 13px;
+    }
+
+    .login-section {
+      padding: 20px 30px 10px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .login-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .login-row label {
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .login-row input[type="text"],
+    .login-row input[type="password"] {
+      border: 1px solid #999999;
+      padding: 4px 8px;
+      font-size: 13px;
+      width: 180px;
+    }
+
+    .login-row button {
+      background-color: #003366;
+      color: #ffffff;
+      border: none;
+      padding: 5px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .login-row button:hover { background-color: #0055aa; }
+
+    .error-msg {
+      color: red;
+      font-size: 12px;
+      display: none;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .central-image {
+      width: 100%;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .central-image img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── PANTALLA DE BIENVENIDA (oculta al inicio) ── */
+    #pantalla-login  { display: block; }
+    #pantalla-inicio { display: none; }
+
+    .bienvenida {
+      padding: 30px 25px;
+      background: #fff;
+    }
+
+    .bienvenida-header {
+      background-color: #003366;
+      color: white;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bienvenida-header span { font-size: 13px; font-weight: normal; }
+
+    .bienvenida-header button {
+      background: #cc0000;
+      color: white;
+      border: none;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      border-radius: 3px;
+    }
+
+    .bienvenida-body {
+      padding: 20px;
+      border: 1px solid #cccccc;
+    }
+
+    .alumno-card {
+      background: #e8f0ff;
+      border: 1px solid #003366;
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .alumno-card h3 {
+      color: #003366;
+      font-size: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #003366;
+      padding-bottom: 4px;
+    }
+
+    .alumno-card p {
+      margin: 4px 0;
+      font-size: 13px;
+    }
+
+    .alumno-card strong { color: #003366; }
+
+    .menu-opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .menu-btn {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      border-radius: 3px;
+      text-align: center;
+    }
+
+    .menu-btn:hover { background-color: #0055aa; }
+
+    .aviso {
+      background: #fff8cc;
+      border: 1px solid #ccaa00;
+      padding: 8px 12px;
+      font-size: 12px;
+      margin-top: 14px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ══════════════ PANTALLA DE LOGIN ══════════════ -->
+  <div id="pantalla-login">
+
+    <div class="header">
+      <img src="https://escolar.uacj.mx/inscripciones/Images/logo1.png"
+           alt="Logo UACJ"
+           onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:white;font-size:20px;font-weight:bold;\'>UACJ</span>'" />
+    </div>
+
+    <div class="section-title">Inscripciones</div>
+
+    <table class="periodos-table">
+      <thead>
+        <tr>
+          <th>Periodo</th>
+          <th>Nivel</th>
+          <th>Fecha de Inicio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Agosto Diciembre 2026</td><td>LICENCIATURA</td><td>08-junio-2026</td></tr>
+        <tr><td>Agosto Diciembre 2026</td><td>MAESTRÍA</td><td>08-junio-2026</td></tr>
+        <tr><td>Agosto Diciembre 2026</td><td>DOCTORADO</td><td>08-junio-2026</td></tr>
+        <tr><td>Agosto Diciembre 2026</td><td>ESPECIALIDAD</td><td>08-junio-2026</td></tr>
+        <tr><td>Marzo 2026 – Marzo 2027</td><td>ESPECIALIDAD MÉDICA</td><td>02-marzo-2026</td></tr>
+      </tbody>
+    </table>
+
+    <div class="login-section">
+      <div class="login-row">
+        <label for="usuario">Usuario:</label>
+        <input type="text" id="usuario" name="usuario" />
+        <label for="contrasena">Contraseña:</label>
+        <input type="password" id="contrasena" name="contrasena" />
+        <button type="button" onclick="iniciarSesion()">Entrar</button>
+      </div>
+      <p class="error-msg" id="error-msg">Usuario o contraseña incorrectos.</p>
+    </div>
+
+    <div class="central-image">
+      <img src="https://escolar.uacj.mx/inscripciones/Images/2016_central_ori.jpg"
+           alt="UACJ Campus Central"
+           onerror="this.style.display='none'" />
+    </div>
+
+  </div><!-- /pantalla-login -->
+
+  <!-- ══════════════ PANTALLA DE INICIO (tras login) ══════════════ -->
+  <div id="pantalla-inicio">
+
+    <div class="header">
+      <img src="https://escolar.uacj.mx/inscripciones/Images/logo1.png"
+           alt="Logo UACJ"
+           onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:white;font-size:20px;font-weight:bold;\'>UACJ</span>'" />
+    </div>
+
+    <div class="bienvenida-header">
+      <div>Sistema Escolar &nbsp;|&nbsp; <span id="nombre-usuario-display"></span></div>
+      <button onclick="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+
+    <div class="bienvenida-body">
+
+      <div class="alumno-card">
+        <h3>Datos del Alumno</h3>
+        <p><strong>Nombre:</strong> <span id="nombre-alumno">—</span></p>
+        <p><strong>Matrícula:</strong> <span id="matricula-alumno">—</span></p>
+        <p><strong>Carrera:</strong> Ingeniería en Sistemas Computacionales</p>
+        <p><strong>Semestre:</strong> 6° Semestre</p>
+        <p><strong>Periodo activo:</strong> Agosto – Diciembre 2026</p>
+        <p><strong>Estado:</strong> <span style="color:green;font-weight:bold;">ACTIVO</span></p>
+      </div>
+
+      <div class="menu-opciones">
+        <button class="menu-btn">📋 Inscripción de Materias</button>
+        <button class="menu-btn">📄 Historial Académico</button>
+        <button class="menu-btn">💰 Estado de Cuenta</button>
+        <button class="menu-btn">📅 Horario</button>
+        <button class="menu-btn">🎓 Kardex</button>
+        <button class="menu-btn">📬 Avisos Escolares</button>
+      </div>
+
+      <div class="aviso">
+        ⚠️ <strong>Aviso:</strong> El periodo de inscripciones para Agosto–Diciembre 2026 inició el 08 de junio de 2026.
+        Realiza tu inscripción antes de la fecha límite.
+      </div>
+
+    </div>
+  </div><!-- /pantalla-inicio -->
+
+</div>
+
+<script>
+  function iniciarSesion() {
+    var usuario    = document.getElementById('usuario').value.trim();
+    var contrasena = document.getElementById('contrasena').value.trim();
+    var errorMsg   = document.getElementById('error-msg');
+
+    if (usuario === '' || contrasena === '') {
+      errorMsg.style.display = 'block';
+      errorMsg.textContent   = 'Por favor ingresa usuario y contraseña.';
+      return;
+    }
+
+    errorMsg.style.display = 'none';
+
+    // Generar datos falsos a partir del usuario ingresado
+    var nombreFalso    = usuario.toUpperCase().replace(/\d/g, '').trim() || 'ESTUDIANTE';
+    var matriculaFalsa = usuario.toUpperCase();
+
+    document.getElementById('nombre-alumno').textContent    = nombreFalso + ' PÉREZ GARCÍA';
+    document.getElementById('matricula-alumno').textContent = matriculaFalsa;
+    document.getElementById('nombre-usuario-display').textContent = usuario.toUpperCase();
+
+    // Cambiar de pantalla con transición suave
+    var login  = document.getElementById('pantalla-login');
+    var inicio = document.getElementById('pantalla-inicio');
+
+    login.style.opacity  = '0';
+    login.style.transition = 'opacity 0.3s';
+
+    setTimeout(function() {
+      login.style.display  = 'none';
+      inicio.style.display = 'block';
+      inicio.style.opacity = '0';
+      inicio.style.transition = 'opacity 0.3s';
+      setTimeout(function() { inicio.style.opacity = '1'; }, 20);
+    }, 300);
+  }
+
+  function cerrarSesion() {
+    var login  = document.getElementById('pantalla-login');
+    var inicio = document.getElementById('pantalla-inicio');
+
+    inicio.style.opacity = '0';
+    setTimeout(function() {
+      inicio.style.display = 'none';
+      login.style.display  = 'block';
+      login.style.opacity  = '1';
+      document.getElementById('usuario').value    = '';
+      document.getElementById('contrasena').value = '';
+    }, 300);
+  }
+
+  // Permitir presionar Enter para iniciar sesión
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      var login = document.getElementById('pantalla-login');
+      if (login.style.display !== 'none') iniciarSesion();
+    }
+  });
+</script>
+
+</body>
+</html>

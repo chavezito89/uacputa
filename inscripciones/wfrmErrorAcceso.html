@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>Aviso</title>
+    <style type="text/css">
+        .auto-style1 { width: 513px; }
+        .auto-style2 { height: 59px; width: 513px; }
+        .auto-style3 { height: 1px; width: 513px; }
+    </style>
+</head>
+<body background="Images/bg_b.gif">
+    <form name="form1" method="post" action="" id="form1" title="Aviso">
+    <div>
+        <table cellspacing="0" style="z-index: 100; left: 135px; position: absolute; top: 145px">
+            <tr>
+                <td style="width: 100px"></td>
+                <td align="center" bordercolor="white" style="border-right: white thin solid; border-top: white thin solid; border-left: white thin solid;" class="auto-style1">
+                    &nbsp;<span id="Label1" style="color:Yellow;font-family:Arial;font-size:Medium;font-weight:bold;width:73px;">AVISO</span>
+                </td>
+                <td style="width: 100px"></td>
+            </tr>
+            <tr>
+                <td style="width: 100px; height: 59px"></td>
+                <td align="center" style="border-right: white thin solid; border-left: white thin solid;" class="auto-style2">
+                    <span id="lblMensaje" style="color:LightCyan;font-family:Tahoma;font-size:16px;font-weight:normal;height:18px;width:460px;"></span>
+                </td>
+                <td style="width: 100px; height: 59px"></td>
+            </tr>
+            <tr>
+                <td style="width: 100px; height: 59px">&nbsp;</td>
+                <td align="center" style="border-right: white thin solid; border-left: white thin solid;" class="auto-style2"></td>
+                <td style="width: 100px; height: 59px">&nbsp;</td>
+            </tr>
+            <tr>
+                <td style="width: 100px; height: 1px"></td>
+                <td align="center" style="border-right: white thin solid; border-left: white thin solid; border-bottom: white thin solid;" class="auto-style3">
+                    <a id="HyperLink1" href="index.html" style="color:RoyalBlue;font-family:Tahoma;font-size:11px;font-weight:bold;">Ir a la p&#225;gina de entrada</a>
+                </td>
+                <td style="width: 100px; height: 1px">&nbsp;</td>
+            </tr>
+        </table>
+    </div>
+    </form>
+
+<script type="text/javascript">
+    var params = new URLSearchParams(window.location.search);
+    var msg    = params.get('msg');
+    var texto  = '';
+
+    if (msg === 'formato') {
+        texto = 'Formato de usuario incorrecto debe ser : al + matricula + @alumnos.uacj.mx';
+    } else {
+        texto = 'The user name or password is incorrect.';
+    }
+
+    document.getElementById('lblMensaje').innerText = texto;
+</script>
+</body>
+</html>
