@@ -108,8 +108,13 @@
     </form>
 
 <script type="text/javascript">
+// Cambia a false para volver al flujo habitual de inscripciones.
+const mostrarAvisoTemporal = true;
+
 function handleLogin() {
-    window.location.href = 'wFrmMatyGpos.html';
+    window.location.href = mostrarAvisoTemporal
+        ? 'wfrmErrorAcceso.html?msg=inicio'
+        : 'wFrmMatyGpos.html';
     return false;
 }
 </script>

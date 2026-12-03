@@ -47,7 +47,9 @@
     var msg    = params.get('msg');
     var texto  = '';
 
-    if (msg === 'formato') {
+    if (msg === 'inicio') {
+        texto = 'El proceso de Inscripci\u00f3n inicia :03-12-2026 07:30 a. m.';
+    } else if (msg === 'formato') {
         texto = 'Formato de usuario incorrecto debe ser : al + matricula + @alumnos.uacj.mx';
     } else {
         texto = 'The user name or password is incorrect.';
